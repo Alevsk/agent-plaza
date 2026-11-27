@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  Camera,
   Crosshair,
   Film,
   Hand,
@@ -20,6 +21,7 @@ import {
   PixelSceneWorld,
   renderPixelWorld,
   SceneCharacter,
+  type SceneCompanion,
   TILE_SIZE,
 } from '../engine/pixelEngine';
 import { soundEngine } from '../engine/soundEngine';
@@ -70,6 +72,7 @@ export const PixelCanvas: React.FC<PixelCanvasProps> = ({
   const [zoom, setZoom] = useState<number>(3);
   const panRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [hoveredPet, setHoveredPet] = useState<SceneCompanion | null>(null);
   const [hoveredProp, setHoveredProp] = useState<TemplateProp | null>(null);
   const [hoveredStation, setHoveredStation] = useState<TemplateWorkstation | null>(null);
   const [ambienceMode, setAmbienceMode] = useState<AmbienceMode>('standard');
@@ -534,6 +537,14 @@ export const PixelCanvas: React.FC<PixelCanvasProps> = ({
     const hit = hitTestCharacter(e.clientX, e.clientY);
     setHoveredId(hit ? hit.id : null);
     if (hit) {
+      setHoveredPet(null);
+      setHoveredProp(null);
+      setHoveredStation(null);
+      return;
+    }
+    const petHit = hitTestPet(e.clientX, e.clientY);
+    setHoveredPet(petHit);
+    if (petHit) {
       setHoveredProp(null);
       setHoveredStation(null);
       return;
@@ -778,6 +789,83 @@ export const PixelCanvas: React.FC<PixelCanvasProps> = ({
     setAmbienceMode(next);
     soundEngine.play('ui-click');
   };
+
+  const handleCaptureSnapshot = () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    try {
+      const link = document.createElement('a');
+      const tplSlug = template?.id || 'scene';
+      link.download = `agent-plaza-${tplSlug}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      soundEngine.play('ui-click');
+      const cx = ((template?.grid.cols || 28) * TILE_SIZE) / 2;
+      const cy = ((template?.grid.rows || 18) * TILE_SIZE) / 2;
+      worldRef.current.spawnPopup(cx, cy, '📸 SNAPSHOT SAVED!', '#38bdf8');
+    } catch {
+      // ignore export errors
+    }
+  };
+
+  // Modest Keyboard Shortcuts: [ / ] cycle agents, Space toggle working/idle, F follow, M minimap, L lighting, Esc clear
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) {
+        return;
+      }
+      const charList = Array.from(worldRef.current.characters.values());
+      if (e.key === '[' || e.key === ']') {
+        if (charList.length === 0) return;
+        e.preventDefault();
+        const curIdx = selectedId ? charList.findIndex((c) => c.id === selectedId) : -1;
+        const step = e.key === ']' ? 1 : -1;
+        const nextIdx = (curIdx + step + charList.length) % charList.length;
+        const nextChar = charList[nextIdx];
+        onSelectAgent(nextChar.id);
+        if (cameraMode === 'follow') {
+          onFollowTargetChange(nextChar.id);
+        }
+        soundEngine.play('ui-click');
+      } else if (e.key === ' ' && selectedId) {
+        e.preventDefault();
+        onToggleStatus(selectedId);
+      } else if (e.key.toLowerCase() === 'f' && selectedId) {
+        e.preventDefault();
+        if (cameraMode === 'follow' && followTargetId === selectedId) {
+          onCameraModeChange('free');
+        } else {
+          onCameraModeChange('follow');
+          onFollowTargetChange(selectedId);
+        }
+        soundEngine.play('ui-click');
+      } else if (e.key.toLowerCase() === 'm') {
+        e.preventDefault();
+        setShowMinimap((v) => !v);
+        soundEngine.play('ui-click');
+      } else if (e.key.toLowerCase() === 'l') {
+        e.preventDefault();
+        const order: AmbienceMode[] = ['standard', 'dusk', 'night', 'crt'];
+        setAmbienceMode((prev) => order[(order.indexOf(prev) + 1) % order.length]);
+        soundEngine.play('ui-click');
+      } else if (e.key === 'Escape') {
+        if (selectedId) onSelectAgent(null);
+        if (cameraMode !== 'free') onCameraModeChange('free');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [
+    worldRef,
+    selectedId,
+    cameraMode,
+    followTargetId,
+    onSelectAgent,
+    onToggleStatus,
+    onCameraModeChange,
+    onFollowTargetChange,
+  ]);
 
   const handleMinimapClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
     e.stopPropagation();
@@ -1037,10 +1125,19 @@ export const PixelCanvas: React.FC<PixelCanvasProps> = ({
                 ? 'bg-sky-500/20 text-sky-300 border border-sky-400/50'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800'
             }`}
-            title="Toggle Tactical Radar Minimap"
+            title="Toggle Tactical Radar Minimap (M)"
             aria-label="Toggle Tactical Radar Minimap"
           >
             <MapIcon className="w-3.5 h-3.5" />
+          </button>
+          <button
+            data-testid="snapshot-button"
+            onClick={handleCaptureSnapshot}
+            className="flex h-8 w-8 items-center justify-center rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer active:scale-95"
+            title="Save PNG Snapshot of Scene"
+            aria-label="Save PNG Snapshot of Scene"
+          >
+            <Camera className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
@@ -1070,13 +1167,22 @@ export const PixelCanvas: React.FC<PixelCanvasProps> = ({
         </div>
       )}
 
-      {/* Interactive Prop & Workstation Hover Inspector Pill */}
-      {(hoveredProp || hoveredStation) && !hoveredId && (
+      {/* Interactive Pet, Prop & Workstation Hover Inspector Pill */}
+      {(hoveredPet || hoveredProp || hoveredStation) && !hoveredId && (
         <div
           data-testid="object-hover-pill"
           className="pointer-events-none absolute bottom-14 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 rounded-full border border-sky-500/50 bg-slate-950/95 px-3.5 py-1 font-mono text-[11px] text-slate-200 shadow-2xl backdrop-blur-md"
         >
-          {hoveredProp && (
+          {hoveredPet && (
+            <>
+              <span className="text-pink-400 font-bold">
+                🐾 {hoveredPet.name} ({hoveredPet.type})
+              </span>
+              <span className="text-slate-600">·</span>
+              <span className="text-amber-300 text-[10px]">Click to pet!</span>
+            </>
+          )}
+          {!hoveredPet && hoveredProp && (
             <>
               <span className="text-sky-400 font-bold">
                 ✨ {hoveredProp.label || hoveredProp.type.replace(/_/g, ' ').toUpperCase()}

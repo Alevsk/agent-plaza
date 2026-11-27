@@ -991,6 +991,14 @@ export class PixelSceneWorld {
           pet.row = target.row;
           pet.path.shift();
           pet.waitTimer = 2 + Math.random() * 4;
+          if (pet.path.length === 0) {
+            for (const ch of this.characters.values()) {
+              if (Math.hypot(ch.col - pet.col, ch.row - pet.row) <= 1.5) {
+                pet.heartTimer = 0.95;
+                break;
+              }
+            }
+          }
         } else {
           pet.x += (dx / dist) * speed * dt;
           pet.y += (dy / dist) * speed * dt;
@@ -998,11 +1006,29 @@ export class PixelSceneWorld {
       } else {
         pet.waitTimer -= dt;
         if (pet.waitTimer <= 0 && this.walkableTiles.length > 0) {
-          const near = this.walkableTiles.filter(
-            (t) => Math.hypot(t.col - pet.col, t.row - pet.row) <= 5,
-          );
-          if (near.length > 0) {
-            const pick = near[Math.floor(Math.random() * near.length)];
+          let pick: GridPos | undefined;
+          // 35% chance to go visit a nearby agent and keep them company
+          if (Math.random() < 0.35 && this.characters.size > 0) {
+            const chars = Array.from(this.characters.values());
+            const friend = chars[Math.floor(Math.random() * chars.length)];
+            const beside = this.walkableTiles.filter(
+              (t) =>
+                Math.hypot(t.col - friend.col, t.row - friend.row) === 1 &&
+                Math.hypot(t.col - pet.col, t.row - pet.row) <= 7,
+            );
+            if (beside.length > 0) {
+              pick = beside[Math.floor(Math.random() * beside.length)];
+            }
+          }
+          if (!pick) {
+            const near = this.walkableTiles.filter(
+              (t) => Math.hypot(t.col - pet.col, t.row - pet.row) <= 5,
+            );
+            if (near.length > 0) {
+              pick = near[Math.floor(Math.random() * near.length)];
+            }
+          }
+          if (pick) {
             pet.path = this.findPath({ col: pet.col, row: pet.row }, pick);
           }
           pet.waitTimer = 3 + Math.random() * 5;
@@ -1325,6 +1351,60 @@ export function renderPixelWorld(
       px(hx + hw - 3, hy + hh, 4, 1, col);
       px(hx + hw, hy + hh - 3, 1, 4, col);
       ctx.restore();
+    }
+  }
+
+  // 4c. Selected / Hovered Agent Path Waypoint Trail & Assigned Desk Link
+  const focusId = selectedId || hoveredId;
+  if (focusId) {
+    const focusChar = world.characters.get(focusId);
+    if (focusChar) {
+      const focusStyle =
+        tpl.characters[focusChar.session.character_key] ||
+        tpl.characters[focusChar.session.agent] ||
+        tpl.characters['default'];
+      const trailCol = focusStyle?.badge_color || tpl.theme.accent_color || '#38bdf8';
+
+      // Dotted pixel path trail to destination
+      if (focusChar.path.length > 0) {
+        ctx.save();
+        ctx.globalAlpha = 0.72;
+        for (let i = 0; i < focusChar.path.length; i++) {
+          const node = focusChar.path[i];
+          const nx = node.col * TILE_SIZE + TILE_SIZE / 2;
+          const ny = node.row * TILE_SIZE + TILE_SIZE / 2;
+          if (i === focusChar.path.length - 1) {
+            // Destination target cross
+            px(nx - 2, ny, 5, 1, trailCol);
+            px(nx, ny - 2, 1, 5, trailCol);
+          } else {
+            px(nx - 1, ny - 1, 2, 2, trailCol);
+          }
+        }
+        ctx.restore();
+      }
+
+      // Subtle pulsing corner brackets on the agent's assigned workstation
+      if (focusChar.assignedStationId && focusChar.assignedStationId !== hoveredStationId) {
+        const aws = (tpl.workstations || []).find((w) => w.id === focusChar.assignedStationId);
+        if (aws) {
+          const hx = aws.col * TILE_SIZE;
+          const hy = aws.row * TILE_SIZE;
+          const hw = 2 * TILE_SIZE;
+          const hh = TILE_SIZE;
+          ctx.save();
+          ctx.globalAlpha = 0.5 + 0.25 * Math.sin(world.globalTime * 6);
+          px(hx - 1, hy - 4, 3, 1, trailCol);
+          px(hx - 1, hy - 4, 1, 3, trailCol);
+          px(hx + hw - 2, hy - 4, 3, 1, trailCol);
+          px(hx + hw, hy - 4, 1, 3, trailCol);
+          px(hx - 1, hy + hh, 3, 1, trailCol);
+          px(hx - 1, hy + hh - 2, 1, 3, trailCol);
+          px(hx + hw - 2, hy + hh, 3, 1, trailCol);
+          px(hx + hw, hy + hh - 2, 1, 3, trailCol);
+          ctx.restore();
+        }
+      }
     }
   }
 
