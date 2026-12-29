@@ -23,6 +23,7 @@ export type SoundName =
   | 'work-egypt'
   | 'work-steampunk'
   | 'work-arctic'
+  | 'work-geofront'
   | 'pet-cat'
   | 'pet-dog'
   | 'pet-robot'
@@ -53,6 +54,7 @@ const SOUND_DEFS: Record<SoundName, SoundDef> = {
   'work-egypt': { file: '/sfx/work-egypt.mp3', volume: 0.34, throttleMs: 350 },
   'work-steampunk': { file: '/sfx/work-steampunk.mp3', volume: 0.34, throttleMs: 350 },
   'work-arctic': { file: '/sfx/work-arctic.mp3', volume: 0.32, throttleMs: 350 },
+  'work-geofront': { file: '/sfx/work-geofront.mp3', volume: 0.32, throttleMs: 350 },
   'pet-cat': { file: '/sfx/pet-cat.mp3', volume: 0.45, throttleMs: 250 },
   'pet-dog': { file: '/sfx/pet-dog.mp3', volume: 0.45, throttleMs: 250 },
   'pet-robot': { file: '/sfx/pet-robot.mp3', volume: 0.45, throttleMs: 250 },
@@ -192,6 +194,8 @@ class SoundEngine {
         return 'work-steampunk';
       case 'arctic':
         return 'work-arctic';
+      case 'geofront':
+        return 'work-geofront';
       default:
         return 'work-office';
     }

@@ -32,7 +32,7 @@ It combines:
 │           ├── sources/local/          # Local Herdr CLI + ~/.claude, ~/.codex, ~/.local/share/opencode, ~/.gemini parser
 │           ├── sources/remote/         # Remote HTTP snapshot polling adapter
 │           └── templates/fs/           # YAML template manifest loader from ./templates/<id>/template.yaml
-├── templates/                          # Self-contained scene template plugins (13 bundled themes)
+├── templates/                          # Self-contained scene template plugins (14 bundled themes)
 │   ├── office/template.yaml            # Retro Startup HQ
 │   ├── cowboys/template.yaml           # Wild West Saloon & Forge
 │   ├── cyberpunk/template.yaml         # Neon Netrunner Deck
@@ -45,7 +45,8 @@ It combines:
 │   ├── forest/template.yaml            # Sylvan World-Tree & Elven Grove
 │   ├── egypt/template.yaml             # Pharaoh's Pyramid & Sun-Disk Temple
 │   ├── steampunk/template.yaml         # Aether-Zeppelin & Clockwork Foundry
-│   └── arctic/template.yaml            # Polar Aurora Outpost & Ice Core Lab
+│   ├── arctic/template.yaml            # Polar Aurora Outpost & Ice Core Lab
+│   └── geofront/template.yaml          # Geo-Front HQ & Crimson LCL Shore
 ├── skills/template-generator/          # Agent skill & scaffold script for new templates
 └── web/                                # React 19 + TypeScript + Tailwind v4 + HTML5 Canvas 2D SPA
     └── src/
@@ -96,6 +97,7 @@ When adding or modifying templates, props, workstations, or characters, you **mu
   - **`egypt`**: `egypt_sphinx`, `egypt_sarcophagus`, `egypt_oasis_pool`, `egypt_obelisk`, `egypt_scroll_jar`, `egypt_winged_sun`, `egypt_brazier`
   - **`steampunk`**: `steam_espresso_bar`, `steam_pipe_organ`, `steam_orrery`, `steam_turbine_core`, `steam_automaton`, `steam_pressure_board`
   - **`arctic`**: `arctic_cocoa_bar`, `arctic_hearth_stove`, `arctic_hot_spring`, `arctic_ice_vault`, `arctic_snowcat_rack`, `arctic_aurora_map`, `arctic_frost_pine`
+  - **`geofront`**: `geo_beer_fridge`, `geo_lcl_pool`, `geo_hex_pylon`, `geo_lance_rack`, `geo_crimson_cross`, `geo_mech_cage`, `geo_umbilical_reel`, `geo_alert_board`, `geo_lcl_canister`
 - Unknown prop types in `drawSingleProp()` intentionally render nothing rather than falling back to an office prop.
 
 ### Rule 3: Thematic Workstations & Hangout Zones

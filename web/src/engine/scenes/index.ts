@@ -3,6 +3,7 @@ import type { BackdropHooks, PointLight, PxFn } from '../hibitPalette';
 import { arcticScene } from './arcticScene';
 import { egyptScene } from './egyptScene';
 import { forestScene } from './forestScene';
+import { geofrontScene } from './geofrontScene';
 import { piratesScene } from './piratesScene';
 import { spaceScene } from './spaceScene';
 import { steampunkScene } from './steampunkScene';
@@ -17,6 +18,7 @@ export const SCENE_MODULES: SceneModule[] = [
   steampunkScene,
   arcticScene,
   ww1Scene,
+  geofrontScene,
 ];
 
 const SCENE_MAP = new Map<string, SceneModule>(SCENE_MODULES.map((m) => [m.id, m]));

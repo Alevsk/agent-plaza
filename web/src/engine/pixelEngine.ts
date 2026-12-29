@@ -332,6 +332,13 @@ export class PixelSceneWorld {
         vy = -7 - Math.random() * 7;
         vx = (Math.random() - 0.5) * 5;
         size = i % 3 === 0 ? 2 : 1;
+      } else if (mode === 'lcl') {
+        // Geo-Front: slow-rising orange LCL bubbles with occasional crimson motes
+        color = i % 4 === 0 ? '#ef4444' : i % 2 === 0 ? '#fb923c' : '#fed7aa';
+        vy = -3 - Math.random() * 4;
+        vx = (Math.random() - 0.5) * 2;
+        size = i % 4 === 0 ? 2 : 1;
+        alpha = 0.3 + Math.random() * 0.4;
       } else if (mode === 'sea_spray') {
         color = i % 2 === 0 ? '#bae6fd' : '#fef3c7';
         vy = -2 + Math.random() * 4;
@@ -1042,7 +1049,7 @@ export class PixelSceneWorld {
       const pMode = this.template.theme.particles || 'dust';
       for (const p of this.particles) {
         const sway =
-          pMode === 'fireflies' || pMode === 'snow' || pMode === 'leaves'
+          pMode === 'fireflies' || pMode === 'snow' || pMode === 'leaves' || pMode === 'lcl'
             ? Math.sin(this.globalTime * 2.2 + p.phase) * 5
             : 0;
         p.x += (p.vx + sway) * dt;
@@ -1537,6 +1544,13 @@ export function renderPixelWorld(
     px(16, 12 + Math.round(wave), tpl.grid.cols * TILE_SIZE - 32, 22);
     ctx.fillStyle = 'rgba(168, 85, 247, 0.035)';
     px(24, 28 - Math.round(wave * 0.7), tpl.grid.cols * TILE_SIZE - 48, 18);
+  } else if (tpl.id === 'geofront') {
+    // Blood-red "Third Impact" sky haze bleeding down from the Geo-Front ceiling
+    const pulse = 0.5 + 0.5 * Math.sin(world.globalTime * 0.9);
+    ctx.fillStyle = `rgba(220, 38, 38, ${(0.035 + pulse * 0.02).toFixed(3)})`;
+    px(0, 0, tpl.grid.cols * TILE_SIZE, 26);
+    ctx.fillStyle = 'rgba(249, 115, 22, 0.025)';
+    px(0, 26, tpl.grid.cols * TILE_SIZE, 18);
   } else if (tpl.id === 'forest' || tpl.id === 'egypt') {
     const beamColor = tpl.id === 'forest' ? 'rgba(167, 243, 208, 0.04)' : 'rgba(253, 224, 71, 0.04)';
     ctx.fillStyle = beamColor;
@@ -3272,6 +3286,22 @@ function drawCharacterSprite(
       px(bx + 3, by - 2, 10, 2, '#d97706');
       px(bx + 4, by - 2, 3, 2, '#38bdf8'); // left lens
       px(bx + 9, by - 2, 3, 2, '#38bdf8'); // right lens
+      break;
+    case 'neural_clips':
+      // Pilot neural-interface hair clips (A10-style headset pods) at both temples
+      px(bx + 1, by, 3, 3, '#090d16');
+      px(bx + 1, by, 2, 2, style.badge_color || '#ef4444');
+      px(bx + 12, by, 3, 3, '#090d16');
+      px(bx + 13, by, 2, 2, style.badge_color || '#ef4444');
+      break;
+    case 'tinted_glasses':
+      // Commander's orange-tinted wireframe glasses & white gloves-to-chin pose glint
+      if (ch.dir !== 'up') {
+        px(bx + 3, by + 2, 4, 2, '#f97316');
+        px(bx + 9, by + 2, 4, 2, '#f97316');
+        px(bx + 7, by + 2, 2, 1, '#cbd5e1');
+        px(bx + 4, by + 2, 1, 1, '#fed7aa');
+      }
       break;
     case 'parka':
       // Fur-Trimmed Thermal Polar Expedition Hood

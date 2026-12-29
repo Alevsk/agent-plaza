@@ -138,5 +138,11 @@ elevenlabs text-to-sound-effects convert \
   --duration-seconds 1.2 \
   -o "${SFX_DIR}/work-arctic.mp3"
 
+# Geo-Front contextual work: hex alert klaxon blip, oracle computer chirps & LCL bubbling
+elevenlabs text-to-sound-effects convert \
+  --text "retro 8-bit anime mecha command bridge alert blip, supercomputer data chirps, low bubbling liquid in a glass capsule" \
+  --duration-seconds 1.2 \
+  -o "${SFX_DIR}/work-geofront.mp3"
+
 echo "==> All sound effects generated successfully in ${SFX_DIR}:"
 ls -lh "${SFX_DIR}"

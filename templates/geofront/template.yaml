@@ -1,0 +1,173 @@
+id: geofront
+name: "Geo-Front HQ & Crimson LCL Shore"
+description: "Subterranean apocalyptic command fortress under a blood-red Third-Impact sky: bridge operators track hexagonal pattern-blue alerts beside a tri-core oracle supercomputer, pilots sync inside cylindrical entry-plug simulators flooded with orange LCL, gantry crews wrangle umbilical power cables around a caged purple bio-mech, and off-duty staff unwind on a red-tide shore beneath a giant crimson cross."
+theme_badge: "🟣 Geo-Front"
+
+theme:
+  background: "#0a0710"
+  wall_color: "#3a2f45"
+  wall_trim: "#5b4870"
+  floor_primary: "#1a1620"
+  floor_secondary: "#201b28"
+  floor_accent: "#1d1824"
+  grid_line: "rgba(249, 115, 22, 0.05)"
+  accent_color: "#f97316"
+  secondary_color: "#84cc16"
+  spawn_effect: "beam"
+  spawn_color: "#f97316"
+  particles: "lcl"
+  working_verb: "Holding the sync ratio against the Angel attack"
+  idle_verb: "Drifting on the crimson LCL shore"
+
+grid:
+  cols: 28
+  rows: 18
+  tile_size: 16
+  layout:
+    - "WWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+    - "WCCCCCCCCCCCWWLLLLLLLLLLLLLW"
+    - "WCCCCCCCCCCCWWLLLLLLLLLLLLLW"
+    - "WCCCCCCCCCCCWWLLLLLLLLLLLLLW"
+    - "WCCCCCCCCCCCWWLLLLLLLLLLLLLW"
+    - "WCCCCCCCCCCCWWLLLLLLLLLLLLLW"
+    - "WCCCCCCCCCCC..LLLLLLLLLLLLLW"
+    - "WCCCCCCCCCCC..LLLLLLLLLLLLLW"
+    - "W..........................W"
+    - "W..........................W"
+    - "WCCCCCCCCCCC..CCCCCCCCCCCCCW"
+    - "WCCCCCCCCCCC..CCCCCCCCCCCCCW"
+    - "WCCCCCCCCCCCWWCCCCCCCCCCCCCW"
+    - "WCCCCCCCCCCCWWCCCCCCCCCCCCCW"
+    - "WCCCCCCCCCCCWWCCCCCCCCCCCCCW"
+    - "WCCCCCCCCCCCWWCCCCCCCCCCCCCW"
+    - "WCCCCCCCCCCCWWCCCCCCCCCCCCCW"
+    - "WWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+
+zones:
+  - id: "command_bridge"
+    label: "CENTRAL COMMAND BRIDGE & TRI-CORE ORACLE"
+    color: "#f97316"
+    col: 1
+    row: 1
+    w: 11
+    h: 7
+  - id: "mech_cage"
+    label: "BIO-MECH CAGE & ENTRY-PLUG BAY"
+    color: "#a855f7"
+    col: 1
+    row: 10
+    w: 11
+    h: 7
+  - id: "terminal_dogma"
+    label: "TERMINAL DOGMA SYNC & DUMMY-PLUG LAB"
+    color: "#ef4444"
+    col: 14
+    row: 10
+    w: 13
+    h: 7
+  - id: "lcl_shore"
+    label: "CRIMSON LCL SHORE & OFFICERS' MESS"
+    color: "#84cc16"
+    col: 14
+    row: 1
+    w: 13
+    h: 7
+
+workstations:
+  # North-West Central Command Bridge & Tri-Core Oracle
+  - { id: "g-1",  label: "Pattern-Blue Hex Alert Console",    col: 2,  row: 2,  seat_col: 2,  seat_row: 3,  facing: "up", style: "geo_bridge_console", glow_color: "#f97316" }
+  - { id: "g-2",  label: "Tri-Core Oracle Unit I (Scientist)", col: 5,  row: 2,  seat_col: 5,  seat_row: 3,  facing: "up", style: "geo_oracle_core",    glow_color: "#84cc16" }
+  - { id: "g-3",  label: "Barrier-Wave Tracking Console",     col: 8,  row: 2,  seat_col: 8,  seat_row: 3,  facing: "up", style: "geo_bridge_console", glow_color: "#ef4444" }
+  - { id: "g-4",  label: "Tri-Core Oracle Unit II (Mother)",  col: 2,  row: 5,  seat_col: 2,  seat_row: 6,  facing: "up", style: "geo_oracle_core",    glow_color: "#f59e0b" }
+  - { id: "g-5",  label: "Self-Destruct Override Console",    col: 5,  row: 5,  seat_col: 5,  seat_row: 6,  facing: "up", style: "geo_bridge_console", glow_color: "#dc2626" }
+  - { id: "g-6",  label: "Tri-Core Oracle Unit III (Woman)",  col: 8,  row: 5,  seat_col: 8,  seat_row: 6,  facing: "up", style: "geo_oracle_core",    glow_color: "#22d3ee" }
+  # South-West Bio-Mech Cage & Entry-Plug Bay
+  - { id: "g-7",  label: "Entry-Plug Sync Simulator 01",      col: 2,  row: 11, seat_col: 2,  seat_row: 12, facing: "up", style: "geo_entry_plug",     glow_color: "#a855f7" }
+  - { id: "g-8",  label: "Umbilical Cable Gantry Control",    col: 5,  row: 11, seat_col: 5,  seat_row: 12, facing: "up", style: "geo_cage_gantry",    glow_color: "#84cc16" }
+  - { id: "g-9",  label: "Entry-Plug Sync Simulator 02",      col: 8,  row: 11, seat_col: 8,  seat_row: 12, facing: "up", style: "geo_entry_plug",     glow_color: "#ef4444" }
+  - { id: "g-10", label: "Coolant Bath Drain Gantry",         col: 2,  row: 14, seat_col: 2,  seat_row: 15, facing: "up", style: "geo_cage_gantry",    glow_color: "#f97316" }
+  - { id: "g-11", label: "Entry-Plug Sync Simulator 00",      col: 5,  row: 14, seat_col: 5,  seat_row: 15, facing: "up", style: "geo_entry_plug",     glow_color: "#38bdf8" }
+  - { id: "g-12", label: "Restraint Bolt Release Gantry",     col: 8,  row: 14, seat_col: 8,  seat_row: 15, facing: "up", style: "geo_cage_gantry",    glow_color: "#facc15" }
+  # South-East Terminal Dogma Sync & Dummy-Plug Lab
+  - { id: "g-13", label: "Harmonics & Sync-Ratio Scanner",    col: 16, row: 11, seat_col: 16, seat_row: 12, facing: "up", style: "geo_sync_scanner",   glow_color: "#84cc16" }
+  - { id: "g-14", label: "Dummy-Plug LCL Clone Tank",         col: 19, row: 11, seat_col: 19, seat_row: 12, facing: "up", style: "geo_dogma_tank",     glow_color: "#f97316" }
+  - { id: "g-15", label: "Instrumentality Waveform Scanner",  col: 22, row: 11, seat_col: 22, seat_row: 12, facing: "up", style: "geo_sync_scanner",   glow_color: "#ef4444" }
+  - { id: "g-16", label: "Soul-Salvage LCL Reclamation Tank", col: 16, row: 14, seat_col: 16, seat_row: 15, facing: "up", style: "geo_dogma_tank",     glow_color: "#fb923c" }
+  - { id: "g-17", label: "Psychograph Mental Contamination",  col: 19, row: 14, seat_col: 19, seat_row: 15, facing: "up", style: "geo_sync_scanner",   glow_color: "#a855f7" }
+  - { id: "g-18", label: "Lilin Genome Sequencing Tank",      col: 22, row: 14, seat_col: 22, seat_row: 15, facing: "up", style: "geo_dogma_tank",     glow_color: "#22d3ee" }
+
+waypoints:
+  - { id: "wp-beer",     col: 16, row: 3, activity: "coffee",     bubble: "🍺 Cracking open a cold can in the officers' mess" }
+  - { id: "wp-shore",    col: 23, row: 3, activity: "lounge",     bubble: "🌊 Staring out at the red LCL tide" }
+  - { id: "wp-pylon",    col: 18, row: 6, activity: "arcade",     bubble: "⬡ Tuning the orange hexagonal barrier field" }
+  - { id: "wp-lance",    col: 23, row: 6, activity: "lounge",     bubble: "🔱 Inspecting the twin-helix crimson lance" }
+  - { id: "wp-briefing", col: 13, row: 8, activity: "whiteboard", bubble: "📋 Briefing pilots on the next Angel pattern" }
+  - { id: "wp-catwalk-1", col: 7, row: 8, activity: "lounge",     bubble: "🎧 Rewinding a worn cassette player" }
+  - { id: "wp-catwalk-2", col: 19, row: 8, activity: "lounge",    bubble: "🦗 Listening to the endless summer cicadas" }
+
+props:
+  - { id: "prop-mess",      type: "geo_beer_fridge",     col: 15, row: 2,  w: 3, h: 1, label: "MESS", animated: true }
+  - { id: "prop-lcl-sea",   type: "geo_lcl_pool",        col: 21, row: 1,  w: 4, h: 2, label: "LCL SEA", animated: true }
+  - { id: "prop-pylon",     type: "geo_hex_pylon",       col: 17, row: 4,  w: 2, h: 1, label: "BARRIER", animated: true }
+  - { id: "prop-lance",     type: "geo_lance_rack",      col: 21, row: 5,  w: 3, h: 1, label: "LANCE" }
+  - { id: "prop-cross",     type: "geo_crimson_cross",   col: 18, row: 0,  w: 2, h: 1 }
+  - { id: "prop-mech",      type: "geo_mech_cage",       col: 25, row: 11, w: 2, h: 2, label: "BIO-MECH", animated: true }
+  - { id: "prop-umbilical", type: "geo_umbilical_reel",  col: 25, row: 14, w: 2, h: 2, label: "UMBILICAL", animated: true }
+  - { id: "prop-alert",     type: "geo_alert_board",     col: 4,  row: 0,  w: 4, h: 1, label: "EMERGENCY", animated: true }
+  - { id: "prop-lcl-1",     type: "geo_lcl_canister",    col: 11, row: 1,  w: 1, h: 1, animated: true }
+  - { id: "prop-lcl-2",     type: "geo_lcl_canister",    col: 26, row: 4,  w: 1, h: 1, animated: true }
+  - { id: "prop-lcl-3",     type: "geo_lcl_canister",    col: 1,  row: 16, w: 1, h: 1, animated: true }
+
+characters:
+  claude:
+    title: "Commander Claude"
+    primary: "#3f3f46"
+    secondary: "#18181b"
+    skin: "#fed7aa"
+    hair: "#292524"
+    accessory: "tinted_glasses"
+    badge_color: "#f97316"
+  codex:
+    title: "Pilot Codex"
+    primary: "#8b5cf6"
+    secondary: "#3b0764"
+    skin: "#fde68a"
+    hair: "#1e293b"
+    accessory: "neural_clips"
+    badge_color: "#a855f7"
+  grok:
+    title: "Pilot Grok"
+    primary: "#ef4444"
+    secondary: "#7f1d1d"
+    skin: "#fed7aa"
+    hair: "#c2410c"
+    accessory: "neural_clips"
+    badge_color: "#ef4444"
+  agy:
+    title: "Bridge Operator Agy"
+    primary: "#a16207"
+    secondary: "#3f3f46"
+    skin: "#fde047"
+    hair: "#1c1917"
+    accessory: "headphones"
+    badge_color: "#84cc16"
+  opencode:
+    title: "Dr. OpenCode"
+    primary: "#e2e8f0"
+    secondary: "#475569"
+    skin: "#fde68a"
+    hair: "#fde047"
+    accessory: "glasses"
+    badge_color: "#22d3ee"
+  default:
+    title: "Geo-Front Operator"
+    primary: "#a16207"
+    secondary: "#3f3f46"
+    skin: "#fed7aa"
+    hair: "#292524"
+    accessory: "headphones"
+    badge_color: "#f97316"
+
+companions:
+  - { id: "pet-penguin", name: "Warm-Water Penguin", type: "penguin", color: "#1e293b", home_col: 18, home_row: 7 }
+  - { id: "pet-drone",   name: "Oracle Drone",       type: "robot",   color: "#84cc16", home_col: 12, home_row: 9 }
